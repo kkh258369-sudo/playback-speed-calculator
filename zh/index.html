@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>播放速度计算器 Playback Speed Calculator – 1.5 倍速要看多久？</title>
+  <meta name="description" content="免费播放速度计算器：输入视频或播客时长，选择 0.5 到 3 倍速，立刻看到新时长和省下的时间。全程在浏览器本地运行。">
+  <link rel="canonical" href="https://playback-speed-calculator.pages.dev/zh">
+  <link rel="alternate" hreflang="en" href="https://playback-speed-calculator.pages.dev/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://playback-speed-calculator.pages.dev/zh">
+  <link rel="alternate" hreflang="x-default" href="https://playback-speed-calculator.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Playback Speed Calculator">
+  <meta property="og:title" content="播放速度计算器 Playback Speed Calculator – 1.5 倍速要看多久？">
+  <meta property="og:description" content="免费播放速度计算器：输入视频或播客时长，选择 0.5 到 3 倍速，立刻看到新时长和省下的时间。全程在浏览器本地运行。">
+  <meta property="og:url" content="https://playback-speed-calculator.pages.dev/zh">
+  <meta property="og:image" content="https://playback-speed-calculator.pages.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Playback Speed Calculator",
+  "url": "https://playback-speed-calculator.pages.dev/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Playback Speed Calculator — 播放速度计算器",
+  "url": "https://playback-speed-calculator.pages.dev/zh",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "zh-CN",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "免费播放速度计算器：输入视频或播客时长，选择 0.5 到 3 倍速，立刻看到新时长和省下的时间。全程在浏览器本地运行。"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://playback-speed-calculator.pages.dev/zh",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "不同倍速下的播放时长怎么算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "用原始时长除以倍速。90 分钟的视频用 1.5 倍速是 90 ÷ 1.5 = 60 分钟；用 0.75 倍速则是 90 ÷ 0.75 = 120 分钟。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1.5 倍速能省多少时间？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1.5 倍速省下原始时长的三分之一。60 分钟的播客变成 40 分钟，省 20 分钟；3 小时的讲座变成 2 小时，整整省一小时。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这个播放速度计算器免费吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "完全免费。没有账号、没有付费墙、没有次数限制。它完全在你的浏览器里运行，页面加载后断网也能用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "播客和有声书也能算吗，还是只能算视频？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "都能算。任何音频或视频的算法都一样：网课、播客、有声书、会议录像、外语片段，都是原始时长除以倍速。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "听网课用什么倍速合适？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "大多数人对熟悉的内容用 1.25 或 1.5 倍速，碰到密度高的新内容降回 1 倍速。2 倍速以上更适合复习，不适合第一次学。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "你们会保存我输入的内容吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。计算在你的浏览器本地完成，你输入的时长和倍速不会离开设备，也不会被保存在任何地方。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://playback-speed-calculator.pages.dev/zh">Playback Speed Calculator</a>
+  <nav class="lang-switch"><a href="https://playback-speed-calculator.pages.dev/">English</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>播放速度计算器</h1>
+    <p class="tagline">输入视频或播客的时长，选一个倍速，立刻知道要花多久、能省多少时间。</p>
+  </section>
+  <section class="tool" id="tool">
+    <h2>计算播放时长</h2>
+    <form id="calc-form">
+      <label>小时
+        <input type="number" id="f-hours" min="0" step="1" value="1" inputmode="numeric">
+      </label>
+      <label>分钟
+        <input type="number" id="f-minutes" min="0" max="59" step="1" value="30" inputmode="numeric">
+      </label>
+      <label>秒
+        <input type="number" id="f-seconds" min="0" max="59" step="1" value="0" inputmode="numeric">
+      </label>
+      <label>播放速度
+        <select id="f-speed">
+          <option value="0.5">0.5×</option>
+          <option value="0.75">0.75×</option>
+          <option value="1">1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5" selected>1.5×</option>
+          <option value="1.75">1.75×</option>
+          <option value="2">2×</option>
+          <option value="2.5">2.5×</option>
+          <option value="3">3×</option>
+        </select>
+      </label>
+      <button type="submit" class="generate-btn">计算</button>
+    </form>
+    <p class="privacy-note">100% 在你的浏览器本地运行，输入的内容不会上传，也不会被保存。</p>
+    <div id="results" class="results" aria-live="polite"></div>
+  </section>
+  <section class="scenarios">
+    <h2>大家在这些场景用它</h2>
+    <div class="grid">
+      <article class="card"><h3>网课与讲座</h3><p>90 分钟的课用 1.5 倍速是 60 分钟。先算好再排学习时间，而不是排完才发现超时。</p></article>
+      <article class="card"><h3>播客与有声书</h3><p>3 小时的一集，通勤路上 1.25 倍速够不够，还是得上 2 倍速，一算便知。</p></article>
+      <article class="card"><h3>会议录像回放</h3><p>要复盘一场录下来的会？先算清回放到底要占你下午多少时间。</p></article>
+      <article class="card"><h3>慢速练习</h3><p>练琴和学语言常把音频降到 0.5 或 0.75 倍速——这里也能算出变长之后要多久。</p></article>
+    </div>
+  </section>
+  <section class="intro">
+    <h2>倍速是怎么改变时长的</h2>
+    <p>播放速度的算法是除法：新时长 = 原始时长 ÷ 倍速。60 分钟的视频，2 倍速是 30 分钟，1.5 倍速是 40 分钟，0.5 倍速则要两小时。道理简单，但碰上 1 小时 47 分钟这种零碎时长，心算就容易出错。</p>
+    <p>这个计算器能即时算出 0.5 到 3 倍速下的新时长，并同时显示省下的时间（慢速时则是多花的时间）。一切都在你的浏览器本地运行——不用注册、不上传，页面加载后断网也能用。</p>
+  </section>
+  <section class="steps">
+    <h2>怎么用播放速度计算器</h2>
+    <ol>
+      <li>输入视频、播客或录音的原始时长——小时、分钟、秒。</li>
+      <li>选择播放速度，从 0.5 倍慢速练习到 3 倍快速浏览。</li>
+      <li>查看新时长和省下的时间。改动任何一项，结果都会立刻更新。</li>
+    </ol>
+  </section>
+  <section class="styles">
+    <h2>常用倍速一览</h2>
+    <div class="grid">
+      <article class="card"><h3>0.5x – 0.75x</h3><p>半速到四分之三速，时长拉长一倍上下；适合练琴、听写和精听。</p></article>
+      <article class="card"><h3>1.25x</h3><p>轻轻推一把，省 20% 的时间，大多数说话声听起来还自然。</p></article>
+      <article class="card"><h3>1.5x</h3><p>网课和播客最受欢迎的中间档，省下三分之一时间。</p></article>
+      <article class="card"><h3>2x – 3x</h3><p>快速浏览模式，时间减半甚至更多；适合复习，不适合啃全新的硬内容。</p></article>
+    </div>
+  </section>
+  <section class="faq">
+    <h2>关于播放速度的常见问题</h2>
+    <details class="faq-item">
+      <summary>不同倍速下的播放时长怎么算？</summary>
+      <p>用原始时长除以倍速。90 分钟的视频用 1.5 倍速是 90 ÷ 1.5 = 60 分钟；用 0.75 倍速则是 90 ÷ 0.75 = 120 分钟。</p>
+    </details>
+    <details class="faq-item">
+      <summary>1.5 倍速能省多少时间？</summary>
+      <p>1.5 倍速省下原始时长的三分之一。60 分钟的播客变成 40 分钟，省 20 分钟；3 小时的讲座变成 2 小时，整整省一小时。</p>
+    </details>
+    <details class="faq-item">
+      <summary>这个播放速度计算器免费吗？</summary>
+      <p>完全免费。没有账号、没有付费墙、没有次数限制。它完全在你的浏览器里运行，页面加载后断网也能用。</p>
+    </details>
+    <details class="faq-item">
+      <summary>播客和有声书也能算吗，还是只能算视频？</summary>
+      <p>都能算。任何音频或视频的算法都一样：网课、播客、有声书、会议录像、外语片段，都是原始时长除以倍速。</p>
+    </details>
+    <details class="faq-item">
+      <summary>听网课用什么倍速合适？</summary>
+      <p>大多数人对熟悉的内容用 1.25 或 1.5 倍速，碰到密度高的新内容降回 1 倍速。2 倍速以上更适合复习，不适合第一次学。</p>
+    </details>
+    <details class="faq-item">
+      <summary>你们会保存我输入的内容吗？</summary>
+      <p>不会。计算在你的浏览器本地完成，你输入的时长和倍速不会离开设备，也不会被保存在任何地方。</p>
+    </details>
+  </section>
+</main>
+<footer class="site-footer">
+  <nav><a href="https://playback-speed-calculator.pages.dev/zh/about">关于</a> · <a href="https://playback-speed-calculator.pages.dev/zh/privacy">隐私政策</a> · <a href="https://playback-speed-calculator.pages.dev/zh/terms">使用条款</a> · <a href="https://playback-speed-calculator.pages.dev/zh/playback-speed-calculator">播放速度计算器</a></nav>
+  <p>© 2026 Playback Speed Calculator · 输入视频或播客的时长，选一个倍速，立刻知道要花多久、能省多少时间。</p>
+  <p>免费使用，无需账号。</p>
+</footer>
+</body>
+</html>
+<script src="/assets/tool.js"></script>
