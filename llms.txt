@@ -1,0 +1,24 @@
+# Playback Speed Calculator
+
+> Enter a video or podcast length, pick a speed, and see exactly how long it will take — and how much time you save.
+
+## Key facts
+- A free playback speed calculator that runs entirely in the visitor's browser: no accounts, no uploads, nothing stored.
+- Languages: English (https://playback-speed-calculator.pages.dev/), 简体中文 (https://playback-speed-calculator.pages.dev/zh).
+- Every page of the site is listed below; the sitemap is at https://playback-speed-calculator.pages.dev/sitemap.xml.
+
+## Pages
+- [Playback Speed Calculator (en)](https://playback-speed-calculator.pages.dev/)
+- [Playback Speed Calculator (zh)](https://playback-speed-calculator.pages.dev/zh)
+
+## Tools
+- [playback-speed-calculator (en)](https://playback-speed-calculator.pages.dev/playback-speed-calculator)
+- [playback-speed-calculator (zh)](https://playback-speed-calculator.pages.dev/zh/playback-speed-calculator)
+
+## About
+- [about (en)](https://playback-speed-calculator.pages.dev/about)
+- [privacy (en)](https://playback-speed-calculator.pages.dev/privacy)
+- [terms (en)](https://playback-speed-calculator.pages.dev/terms)
+- [about (zh)](https://playback-speed-calculator.pages.dev/zh/about)
+- [privacy (zh)](https://playback-speed-calculator.pages.dev/zh/privacy)
+- [terms (zh)](https://playback-speed-calculator.pages.dev/zh/terms)
