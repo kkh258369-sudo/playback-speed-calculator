@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playback Speed Calculator – How Long at 1.5x or 2x?</title>
+  <meta name="description" content="Free playback speed calculator: enter a video or podcast length, pick a speed from 0.5x to 3x, and see the new duration and time saved. Runs entirely in your browser.">
+  <link rel="canonical" href="https://playback-speed-calculator.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://playback-speed-calculator.pages.dev/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://playback-speed-calculator.pages.dev/zh">
+  <link rel="alternate" hreflang="x-default" href="https://playback-speed-calculator.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Playback Speed Calculator">
+  <meta property="og:title" content="Playback Speed Calculator – How Long at 1.5x or 2x?">
+  <meta property="og:description" content="Free playback speed calculator: enter a video or podcast length, pick a speed from 0.5x to 3x, and see the new duration and time saved. Runs entirely in your browser.">
+  <meta property="og:url" content="https://playback-speed-calculator.pages.dev/">
+  <meta property="og:image" content="https://playback-speed-calculator.pages.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Playback Speed Calculator",
+  "url": "https://playback-speed-calculator.pages.dev/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Playback Speed Calculator — Playback Speed Calculator",
+  "url": "https://playback-speed-calculator.pages.dev/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free playback speed calculator: enter a video or podcast length, pick a speed from 0.5x to 3x, and see the new duration and time saved. Runs entirely in your browser."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://playback-speed-calculator.pages.dev/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate playback time at a different speed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the original duration by the speed. A 90-minute video at 1.5x takes 90 ÷ 1.5 = 60 minutes. At 0.75x it takes 90 ÷ 0.75 = 120 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much time does 1.5x speed save?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1.5x saves one third of the original time. A 60-minute podcast becomes 40 minutes, saving 20 minutes; a 3-hour lecture becomes 2 hours, saving a full hour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this playback speed calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, completely. There is no account, no paywall and no limit. It runs entirely in your browser, so it also works offline once the page has loaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for podcasts and audiobooks, not just video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The math is identical for any audio or video: lectures, podcasts, audiobooks, meeting recordings and language clips all divide by the playback speed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What speed should I use for lectures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most people start at 1.25x or 1.5x for familiar material and drop to 1x for dense new topics. Speeds of 2x and above suit review rather than first-time learning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you store what I enter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The calculation happens locally in your browser. Your durations and speeds never leave your device and are not stored anywhere."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://playback-speed-calculator.pages.dev/">Playback Speed Calculator</a>
+  <nav class="lang-switch"><a href="https://playback-speed-calculator.pages.dev/zh">简体中文</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Playback Speed Calculator</h1>
+    <p class="tagline">Enter a video or podcast length, pick a speed, and see exactly how long it will take — and how much time you save.</p>
+  </section>
+  <section class="tool" id="tool">
+    <h2>Calculate playback time</h2>
+    <form id="calc-form">
+      <label>Hours
+        <input type="number" id="f-hours" min="0" step="1" value="1" inputmode="numeric">
+      </label>
+      <label>Minutes
+        <input type="number" id="f-minutes" min="0" max="59" step="1" value="30" inputmode="numeric">
+      </label>
+      <label>Seconds
+        <input type="number" id="f-seconds" min="0" max="59" step="1" value="0" inputmode="numeric">
+      </label>
+      <label>Playback speed
+        <select id="f-speed">
+          <option value="0.5">0.5×</option>
+          <option value="0.75">0.75×</option>
+          <option value="1">1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5" selected>1.5×</option>
+          <option value="1.75">1.75×</option>
+          <option value="2">2×</option>
+          <option value="2.5">2.5×</option>
+          <option value="3">3×</option>
+        </select>
+      </label>
+      <button type="submit" class="generate-btn">Calculate</button>
+    </form>
+    <p class="privacy-note">Runs 100% in your browser. Nothing you enter is uploaded or stored.</p>
+    <div id="results" class="results" aria-live="polite"></div>
+  </section>
+  <section class="scenarios">
+    <h2>When people use this</h2>
+    <div class="grid">
+      <article class="card"><h3>Lectures &amp; courses</h3><p>A 90-minute lecture at 1.5x takes 60 minutes. Check before you plan your study block, not after.</p></article>
+      <article class="card"><h3>Podcasts &amp; audiobooks</h3><p>See whether a 3-hour episode fits your commute at 1.25x, or whether you need 2x.</p></article>
+      <article class="card"><h3>Meetings &amp; recordings</h3><p>Reviewing a recorded call? Work out how much of your afternoon the replay will really take.</p></article>
+      <article class="card"><h3>Slow practice</h3><p>Musicians and language learners slow audio to 0.5x or 0.75x — this also shows the longer time that creates.</p></article>
+    </div>
+  </section>
+  <section class="intro">
+    <h2>How playback speed changes duration</h2>
+    <p>Playback speed divides the original duration: new time = original time ÷ speed. At 2x, a 60-minute video takes 30 minutes; at 1.5x it takes 40 minutes; at 0.5x it takes two hours. The math is simple, but doing it in your head for odd lengths like 1 hour 47 minutes is where mistakes creep in.</p>
+    <p>This calculator does that division instantly for common speeds from 0.5x to 3x, and shows both the new duration and the time you save (or the extra time at slower speeds). Everything runs locally in your browser — no account, no upload, works offline once loaded.</p>
+  </section>
+  <section class="steps">
+    <h2>How to use the playback speed calculator</h2>
+    <ol>
+      <li>Enter the original length of your video, podcast or recording — hours, minutes and seconds.</li>
+      <li>Pick a playback speed, from 0.5x slow practice to 3x skim.</li>
+      <li>Read the new duration and how much time you save. Change any value and the result updates instantly.</li>
+    </ol>
+  </section>
+  <section class="styles">
+    <h2>Common speeds, at a glance</h2>
+    <div class="grid">
+      <article class="card"><h3>0.5x – 0.75x</h3><p>Half to three-quarter speed. Doubles or stretches the time; used for music practice, dictation and careful listening.</p></article>
+      <article class="card"><h3>1.25x</h3><p>A gentle nudge. Saves 20% of the time and most speech still sounds natural.</p></article>
+      <article class="card"><h3>1.5x</h3><p>The popular middle ground for lectures and podcasts. Saves a third of the time.</p></article>
+      <article class="card"><h3>2x – 3x</h3><p>Skim mode. Halves the time or better; good for review, tough for dense new material.</p></article>
+    </div>
+  </section>
+  <section class="faq">
+    <h2>Questions about playback speed</h2>
+    <details class="faq-item">
+      <summary>How do I calculate playback time at a different speed?</summary>
+      <p>Divide the original duration by the speed. A 90-minute video at 1.5x takes 90 ÷ 1.5 = 60 minutes. At 0.75x it takes 90 ÷ 0.75 = 120 minutes.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How much time does 1.5x speed save?</summary>
+      <p>1.5x saves one third of the original time. A 60-minute podcast becomes 40 minutes, saving 20 minutes; a 3-hour lecture becomes 2 hours, saving a full hour.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is this playback speed calculator free?</summary>
+      <p>Yes, completely. There is no account, no paywall and no limit. It runs entirely in your browser, so it also works offline once the page has loaded.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does it work for podcasts and audiobooks, not just video?</summary>
+      <p>Yes. The math is identical for any audio or video: lectures, podcasts, audiobooks, meeting recordings and language clips all divide by the playback speed.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What speed should I use for lectures?</summary>
+      <p>Most people start at 1.25x or 1.5x for familiar material and drop to 1x for dense new topics. Speeds of 2x and above suit review rather than first-time learning.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do you store what I enter?</summary>
+      <p>No. The calculation happens locally in your browser. Your durations and speeds never leave your device and are not stored anywhere.</p>
+    </details>
+  </section>
+</main>
+<footer class="site-footer">
+  <nav><a href="https://playback-speed-calculator.pages.dev/about">About</a> · <a href="https://playback-speed-calculator.pages.dev/privacy">Privacy Policy</a> · <a href="https://playback-speed-calculator.pages.dev/terms">Terms of Use</a> · <a href="https://playback-speed-calculator.pages.dev/playback-speed-calculator">Playback Speed Calculator</a></nav>
+  <p>© 2026 Playback Speed Calculator · Enter a video or podcast length, pick a speed, and see exactly how long it will take — and how much time you save.</p>
+  <p>Free to use, no account needed.</p>
+</footer>
+</body>
+</html>
+<script src="/assets/tool.js"></script>
