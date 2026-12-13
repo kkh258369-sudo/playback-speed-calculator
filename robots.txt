@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_preview
+Disallow: /_ai/
+
+Sitemap: https://playback-speed-calculator.pages.dev/sitemap.xml
